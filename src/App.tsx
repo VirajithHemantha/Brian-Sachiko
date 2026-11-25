@@ -1344,8 +1344,8 @@ export default function WeddingInvitation() {
 
             .mandala-bg {
               background: linear-gradient(135deg, #e7cf8c, #b98a2f 50%, #8c6420);
-              -webkit-mask: url("/mandala.svg") center / contain no-repeat;
-              mask: url("/mandala.svg") center / contain no-repeat;
+              -webkit-mask: url("/download__18_-removebg-preview.png") center / contain no-repeat;
+              mask: url("/download__18_-removebg-preview.png") center / contain no-repeat;
             }
 
             ::-webkit-scrollbar {
