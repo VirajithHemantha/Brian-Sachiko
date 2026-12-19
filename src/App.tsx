@@ -9,8 +9,8 @@ const MAX_RSVP_GUESTS = 10;
 const INTRO_VIDEO_SPEED = 1;
 
 const backgroundMusic = "/ssstik.io_1787238853044.mp3";
-// Paste the web app URL of this couple's own RSVP sheet (see google-apps-script/Code.gs).
-const googleScriptUrl: string = "";
+// Web app URL of this couple's own RSVP sheet (see google-apps-script/Code.gs).
+const googleScriptUrl: string = "https://script.google.com/macros/s/AKfycbxI2oRUCH3BsrO6IW_p7ciErSl3d-4HKPtbqwsWP2iC9WSYTLWKto5y30xYcZRWKEvrBQ/exec";
 
 const publicImagePath = (fileName: string) => `/images/${fileName.replaceAll(" ", "%20")}`;
 const preImagePath = (fileName: string) => `/pre/${fileName.replaceAll(" ", "%20")}`;
@@ -363,7 +363,9 @@ export default function WeddingInvitation() {
       body: new URLSearchParams(payload),
     });
 
-    if (!response.ok) {
+    // The script answers 200 even when saving fails, so check its own "ok" flag too.
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.ok) {
       throw new Error("b,a,Su id¾:l fkdùh");
     }
   };
@@ -434,14 +436,6 @@ export default function WeddingInvitation() {
     }
   }, [isOpened, isPlaying, hasAttemptedAutoplay]);
 
-  useEffect(() => {
-    if (introVideoRef.current && !hasStarted) {
-      introVideoRef.current.play().catch((err) => {
-        console.log("Intro video autoplay failed:", err);
-      });
-    }
-  }, [hasStarted]);
-
   return (
     <main
       className={`dl-manel-bold h-[100dvh] w-full bg-white transition-all duration-1000 ${isOpened ? "overflow-y-auto overflow-x-hidden" : "overflow-hidden flex items-center justify-center"
@@ -460,13 +454,11 @@ export default function WeddingInvitation() {
           >
             <video
               ref={introVideoRef}
+              poster="/brian-sachiko-intro-poster.jpg"
               muted={true}
               playsInline
               preload="auto"
-              autoPlay
-              loop={!hasStarted}
-              className={`w-full h-full object-cover transition-all duration-[2000ms] ease-out ${!hasStarted ? "blur-md scale-105 opacity-80" : "blur-0 scale-100 opacity-100"
-                }`}
+              className="w-full h-full object-cover md:object-[50%_25%]"
               onLoadedMetadata={(e) => {
                 e.currentTarget.defaultPlaybackRate = INTRO_VIDEO_SPEED;
                 e.currentTarget.playbackRate = INTRO_VIDEO_SPEED;
@@ -478,7 +470,7 @@ export default function WeddingInvitation() {
             </video>
 
             {!hasStarted && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] px-4 bg-[radial-gradient(ellipse_at_center,rgba(20,12,4,0.6)_0%,rgba(8,5,2,0.92)_100%)] backdrop-blur-[3px]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] px-4 bg-[radial-gradient(ellipse_at_center,#24170a_0%,#080502_100%)]">
                 <div
                   role="group"
                   aria-label="Language / භාෂාව"
@@ -551,7 +543,6 @@ export default function WeddingInvitation() {
                       setHasStarted(true);
 
                       if (introVideoRef.current) {
-                        introVideoRef.current.loop = false;
                         introVideoRef.current.currentTime = 0;
                         introVideoRef.current.playbackRate = INTRO_VIDEO_SPEED;
                         introVideoRef.current.play().catch((err) => console.log(err));
