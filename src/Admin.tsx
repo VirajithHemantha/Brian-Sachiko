@@ -1,23 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Link2, Copy, Check, MessageSquareText } from 'lucide-react';
 import { GUEST_PREFIXES, GuestPrefixKey, buildGuestUrl, guestDisplayName } from './guestLink';
-import { INVITATION } from './invitation';
+import { INVITATIONS } from './invitation';
+import { TEXT } from './i18n';
 
-const GREETING_WORD = 'ආදරණීය';
+// Guest messages are in English, whatever language the guest picks on the invitation.
+const { couple } = INVITATIONS.en;
+const GREETING_WORD = 'Dear';
 
 const buildMessage = (displayName: string, url: string) =>
   `${GREETING_WORD} ${displayName} ❤️
 
-අප දෙදෙනාගේ නව ජීවන ගමන ආරම්භ කරන, අපේ ජීවිතයේ වඩාත්ම සුවිශේෂී දිනය සමරන්නට ඔබට හදපිරි සතුටින් ආරාධනා කරමු. 💍🤍
+With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
 
-අපගේ විවාහ ආරාධනා පත්‍රය සහ උත්සවයේ සියලු විස්තර පහත සබැඳිය ඔස්සේ නරඹන්න 🌐:
+Please view our wedding invitation and all the event details through the link below 🌐:
 
 ${url}
 
-ඔබගේ පැමිණීම අපට ඉමහත් සතුටක් වන අතර, මේ සුන්දර මොහොත ඔබ සමඟ සැමරීමට ලැබීම අපට මහත් ගෞරවයකි.
+Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
 
-ආදරයෙන්,
-❤️ ${INVITATION.couple.groom} සහ ${INVITATION.couple.bride}`;
+With love,
+❤️ ${couple.groom} & ${couple.bride}`;
 
 type Generated = { url: string; message: string; greeting: string; inviteLine: string };
 
@@ -44,7 +47,7 @@ export default function Admin() {
       url,
       message: buildMessage(displayName, url),
       greeting: `${GREETING_WORD} ${displayName} ❤️`,
-      inviteLine: `අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන් ${GREETING_WORD} ${displayName} කෙරෙන සුහද ඇරයුමයි මේ.`,
+      inviteLine: `${TEXT.en.inviteLead} ${displayName} ${TEXT.en.inviteEnd}`,
     });
   };
 
@@ -77,7 +80,7 @@ export default function Admin() {
             Invitation Links
           </h1>
           <p className="mb-8 text-center text-sm text-[#8a7a60]">
-            {INVITATION.couple.groom} & {INVITATION.couple.bride}
+            {couple.groom} & {couple.bride}
           </p>
 
           <form onSubmit={handleGenerate} className="space-y-5">
@@ -138,7 +141,7 @@ export default function Admin() {
               </div>
 
               <div className="space-y-1.5">
-                <p className={sectionLabel}>Shown on the invitation</p>
+                <p className={sectionLabel}>Shown on the invitation (English)</p>
                 <p className="rounded-xl border border-[#b98a2f]/35 bg-white/70 px-4 py-3 text-[0.95rem] italic text-[#5a4a33]">
                   {generated.inviteLine}
                 </p>
