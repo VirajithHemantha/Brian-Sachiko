@@ -2,6 +2,8 @@
 // Digits 0-3: compact payload (Sinhala/ASCII packed one byte per character).
 // Digits 4-7: UTF-8 payload, used when the name has characters compact mode can't hold.
 
+import type { Lang } from './i18n';
+
 export const PREFIXES = ['ඔබට', 'ඔබ දෙපලට', 'ඔබ සැමට', 'ඔබ ඇතුළු පවුලේ සැමට'];
 
 const SINHALA_START = 0x0d80;
@@ -55,7 +57,8 @@ export const decodeGuest = (code: string): { name: string; prefix: string } | nu
 
 export const guestGreeting = (name: string, prefix: string) => `ආදරණීය ${name} ${prefix}`;
 
-// Readable guest links: /{guestName}?p={prefixKey}  ("Dear" adds no ?p=)
+// Readable guest links: /{guestName}?p={prefixKey}&l=en
+// "Dear" adds no p; Sinhala, the default language, adds no l.
 
 export const GUEST_PREFIXES = [
   { key: 'mr', label: 'Mr.' },
@@ -78,8 +81,13 @@ export const guestDisplayName = (name: string, key: GuestPrefixKey) => {
   return `${GUEST_PREFIXES.find((p) => p.key === key)!.label} ${name}`;
 };
 
-export const buildGuestUrl = (origin: string, name: string, key: GuestPrefixKey) =>
-  `${origin}/${encodeURIComponent(name)}${key === 'dear' ? '' : `?p=${key}`}`;
+export const buildGuestUrl = (origin: string, name: string, key: GuestPrefixKey, lang: Lang) => {
+  const params = new URLSearchParams();
+  if (key !== 'dear') params.set('p', key);
+  if (lang === 'en') params.set('l', lang);
+  const query = params.toString();
+  return `${origin}/${encodeURIComponent(name)}${query && `?${query}`}`;
+};
 
 export const parseGuestPath = (pathname: string, search: string) => {
   const segment = pathname.replace(/^\/+|\/+$/g, '');

@@ -98,8 +98,11 @@ export const TEXT = { si, en };
 
 const STORAGE_KEY = "invitation-lang";
 
+// A language set in the guest's link (?l=en) wins over the saved choice.
 // Storage can be blocked in private or in-app browsers; Sinhala is the default.
 export const loadLang = (): Lang => {
+  const linkLang = new URLSearchParams(window.location.search).get("l");
+  if (linkLang === "en" || linkLang === "si") return linkLang;
   try {
     return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "si";
   } catch {
