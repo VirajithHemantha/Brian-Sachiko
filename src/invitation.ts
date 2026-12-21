@@ -1,59 +1,97 @@
 // Wedding details shared by the invitation page and the /admin link generator.
 export const INVITATION = {
   couple: {
-    bride: "චාලකි",
-    groom: "චෙශාන්",
-    brideFull: "චාලකි",
-    groomFull: "චෙශාන්",
+    bride: "සචිකෝ",
+    groom: "බ්‍රයන්",
+    brideFull: "සචිකෝ",
+    groomFull: "බ්‍රයන්",
   },
   parents: {
-    brideFather: "නිමල් දයාරත්න මහතා",
-    brideMother: "චන්දිමා උදයංගිකා මහත්මිය",
-    groomFather: "දිවා ප්‍රිතීසිරි මලවිආරච්චී මහතා",
-    groomMother: "කාන්ති සුධර්මා මහත්මිය",
+    bride: "ධම්මික මහතා සහ මහත්මිය",
+    groom: "බෙනට් මහතා සහ මහත්මිය",
   },
   date: {
-    displayNumeric: "20 . 01 . 2027",
-    displayLong: "වර්ෂ 2027 ක් වූ ජනවාරි මස 20 වන දින",
-    countdownTarget: "2027-01-20T09:42:00+05:30",
-    countdownCaption: "2027 ජනවාරි 20 බදාදා",
+    displayNumeric: "04 . 03 . 2027",
+    displayLong: "වර්ෂ 2027 ක් වූ මාර්තු මස 04 වන බ්‍රහස්පතින්දා",
+    countdownTarget: "2027-03-04T17:30:00+05:30",
+    countdownCaption: "2027 මාර්තු 04 බ්‍රහස්පතින්දා",
   },
   time: {
-    ceremonyStart: "පෙ.ව. 9:42",
-    registration: "පෙ.ව. 11:44",
+    reception: "ප.ව. 5:30 සිට ප.ව. 11:30 දක්වා",
   },
   timeline: [
     {
-      time: "පෙ.ව. 9:42",
-      title: "පෝරුවේ චාරිත්‍ර",
-      description: "සුබ මොහොතින් පෝරුවට නැගීම",
-      icon: "/icon_poruwa_clear.png",
-    },
-    {
-      time: "පෙ.ව. 11:44",
-      title: "විවාහ ලියාපදිංචිය",
-      description: "සුබ මොහොතින් විවාහ ලියාපදිංචිය",
+      time: "ප.ව. 5:30",
+      title: "සාදයේ ආරම්භය",
+      description: "සන්ධ්‍යා මංගල සාදය ආරම්භ වීම",
       icon: "/icon_start_clear.png",
     },
     {
-      time: "ප.ව. 12:30",
-      title: "දිවා භෝජනය",
-      description: "ආදරයෙන් සැකසූ මංගල භෝජන සංග්‍රහය",
-      icon: "/icon_lunch_clear.png",
+      time: "ප.ව. 11:30",
+      title: "සාදයේ අවසානය",
+      description: "සුන්දර මතකයන් සමඟ සමුගැනීම",
+      icon: "/icon_dance_clear.png",
     },
   ],
   contacts: [
-    { name: "චෙශාන්", phone: "071 248 3393", tel: "+94712483393" },
-    { name: "චාලකි", phone: "071 524 4018", tel: "+94715244018" },
+    { name: "බ්‍රයන්", phone: "071 731 0445", tel: "+94717310445" },
+    // Japanese mobile number, so it dials with +81.
+    { name: "සචිකෝ", phone: "080 1980 6955", tel: "+818019806955" },
   ],
   venue: {
-    name: "Grand Avalon",
-    city: "Pothuhera",
-    nameSinhala: "ග්‍රෑන්ඩ් ඇවලෝන්",
-    addressSinhala: "පොතුහැර.",
-    image: "/Gemini_Generated_Image_e42y4be42y4be42y.jpg",
-    mapQuery: "Grand Avalon, Pothuhera",
-    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Grand+Avalon+Pothuhera",
+    name: "Paradise Inn",
+    city: "Bolgoda",
+    nameSinhala: "පැරඩයිස් ඉන්",
+    addressSinhala: "බොල්ගොඩ.",
+    mapQuery: "Paradise Inn, Bolgoda, Sri Lanka",
+    googleMapsLink: "https://www.google.com/maps/search/?api=1&query=Paradise+Inn+Bolgoda+Sri+Lanka",
   },
 
 } as const;
+
+// English version, worded as on the printed card.
+const INVITATION_EN = {
+  couple: {
+    bride: "Sachiko",
+    groom: "Brian",
+    brideFull: "Sachiko",
+    groomFull: "Brian",
+  },
+  parents: {
+    bride: "Mr. & Mrs. Dhammika",
+    groom: "Mr. & Mrs. Benat",
+  },
+  date: {
+    ...INVITATION.date,
+    displayLong: "Thursday, 4 March 2027",
+    countdownCaption: "Thursday, 4 March 2027",
+  },
+  time: {
+    reception: "5.30 p.m. to 11.30 p.m.",
+  },
+  timeline: [
+    {
+      time: "5.30 p.m.",
+      title: "Reception Begins",
+      description: "Welcome to our evening reception",
+      icon: "/icon_start_clear.png",
+    },
+    {
+      time: "11.30 p.m.",
+      title: "Reception Ends",
+      description: "Farewell, with beautiful memories",
+      icon: "/icon_dance_clear.png",
+    },
+  ],
+  contacts: [
+    { ...INVITATION.contacts[0], name: "Brian" },
+    { ...INVITATION.contacts[1], name: "Sachiko" },
+  ],
+  venue: {
+    ...INVITATION.venue,
+    nameSinhala: "Paradise Inn",
+    addressSinhala: "Bolgoda",
+  },
+} as const;
+
+export const INVITATIONS = { si: INVITATION, en: INVITATION_EN } as const;

@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link2, Copy, Check, MessageSquareText } from 'lucide-react';
 import { GUEST_PREFIXES, GuestPrefixKey, buildGuestUrl, guestDisplayName } from './guestLink';
-import { INVITATION } from './invitation';
+import { INVITATIONS } from './invitation';
+import { LANGUAGES, TEXT, type Lang } from './i18n';
 
-const GREETING_WORD = 'ආදරණීය';
+const GREETING_WORD: Record<Lang, string> = { si: 'ආදරණීය', en: 'Dear' };
 
-const buildMessage = (displayName: string, url: string) =>
-  `${GREETING_WORD} ${displayName} ❤️
-
-අප දෙදෙනාගේ නව ජීවන ගමන ආරම්භ කරන, අපේ ජීවිතයේ වඩාත්ම සුවිශේෂී දිනය සමරන්නට ඔබට හදපිරි සතුටින් ආරාධනා කරමු. 💍🤍
+const MESSAGE_BODY: Record<Lang, (url: string) => string> = {
+  si: (url) => `අප දෙදෙනාගේ නව ජීවන ගමන ආරම්භ කරන, අපේ ජීවිතයේ වඩාත්ම සුවිශේෂී දිනය සමරන්නට ඔබට හදපිරි සතුටින් ආරාධනා කරමු. 💍🤍
 
 අපගේ විවාහ ආරාධනා පත්‍රය සහ උත්සවයේ සියලු විස්තර පහත සබැඳිය ඔස්සේ නරඹන්න 🌐:
 
@@ -17,14 +16,42 @@ ${url}
 ඔබගේ පැමිණීම අපට ඉමහත් සතුටක් වන අතර, මේ සුන්දර මොහොත ඔබ සමඟ සැමරීමට ලැබීම අපට මහත් ගෞරවයකි.
 
 ආදරයෙන්,
-❤️ ${INVITATION.couple.groom} සහ ${INVITATION.couple.bride}`;
+❤️ ${INVITATIONS.si.couple.groom} සහ ${INVITATIONS.si.couple.bride}`,
+  en: (url) => `With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
+
+Please view our wedding invitation and all the event details through the link below 🌐:
+
+${url}
+
+Your presence would truly mean the world to us, and we would be honored to celebrate this beautiful moment together.
+
+With love,
+❤️ ${INVITATIONS.en.couple.groom} & ${INVITATIONS.en.couple.bride}`,
+};
 
 type Generated = { url: string; message: string; greeting: string; inviteLine: string };
+
+const buildInvite = (name: string, prefix: GuestPrefixKey, lang: Lang): Generated => {
+  const displayName = guestDisplayName(name, prefix);
+  const url = buildGuestUrl(window.location.origin, name, prefix, lang);
+  const greeting = `${GREETING_WORD[lang]} ${displayName} ❤️`;
+  const { inviteLead, inviteEnd } = TEXT[lang];
+  const shownName = lang === 'si' ? `${GREETING_WORD.si} ${displayName}` : displayName;
+  return {
+    url,
+    greeting,
+    message: `${greeting}\n\n${MESSAGE_BODY[lang](url)}`,
+    inviteLine: `${inviteLead} ${shownName} ${inviteEnd}`,
+  };
+};
 
 export default function Admin() {
   const [prefix, setPrefix] = useState<GuestPrefixKey>('mr');
   const [guestName, setGuestName] = useState('');
-  const [generated, setGenerated] = useState<Generated | null>(null);
+  const [lang, setLang] = useState<Lang>('en');
+  // Keep only the guest, so switching language updates the link and message straight away.
+  const [guest, setGuest] = useState<{ name: string; prefix: GuestPrefixKey } | null>(null);
+  const generated = guest && buildInvite(guest.name, guest.prefix, lang);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,14 +65,7 @@ export default function Admin() {
     const name = guestName.replace(/\s+/g, ' ').trim();
     if (!name) return;
 
-    const displayName = guestDisplayName(name, prefix);
-    const url = buildGuestUrl(window.location.origin, name, prefix);
-    setGenerated({
-      url,
-      message: buildMessage(displayName, url),
-      greeting: `${GREETING_WORD} ${displayName} ❤️`,
-      inviteLine: `අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන් ${GREETING_WORD} ${displayName} කෙරෙන සුහද ඇරයුමයි මේ.`,
-    });
+    setGuest({ name, prefix });
   };
 
   const handleCopy = async (kind: 'link' | 'message') => {
@@ -77,10 +97,34 @@ export default function Admin() {
             Invitation Links
           </h1>
           <p className="mb-8 text-center text-sm text-[#8a7a60]">
-            {INVITATION.couple.groom} & {INVITATION.couple.bride}
+            {INVITATIONS.en.couple.groom} & {INVITATIONS.en.couple.bride}
           </p>
 
           <form onSubmit={handleGenerate} className="space-y-5">
+            <div role="group" aria-labelledby="language-label" className="flex flex-col gap-1.5">
+              <span id="language-label" className={labelClass}>
+                Message Language
+              </span>
+              <div className="grid grid-cols-2 gap-1 rounded-full border border-[#b98a2f]/45 p-1">
+                {LANGUAGES.map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    lang={option.key}
+                    aria-pressed={lang === option.key}
+                    onClick={() => setLang(option.key)}
+                    className={`min-h-11 rounded-full px-4 font-semibold transition-colors ${
+                      lang === option.key
+                        ? 'bg-gradient-to-br from-[#b98a2f] to-[#8c6420] text-[#fdf8ec]'
+                        : 'text-[#8c6420] hover:bg-[#b98a2f]/10'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="flex flex-col gap-1.5">
               <label htmlFor="prefix" className={labelClass}>
                 Select Prefix
