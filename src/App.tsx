@@ -454,7 +454,7 @@ export default function WeddingInvitation() {
           >
             <video
               ref={introVideoRef}
-              poster="/brian-sachiko-intro-poster.jpg"
+              poster="/brian-sachiko-intro-poster-2.jpg"
               muted={true}
               playsInline
               preload="auto"
@@ -466,79 +466,33 @@ export default function WeddingInvitation() {
               onEnded={() => setIsOpened(true)}
               onError={(e) => { console.error("Video error:", e); setIsOpened(true); }}
             >
-              <source src="/Couple_looking_at_each_other_2fde199f.mp4" type="video/mp4" />
+              <source src="/give_this_as_wedding_invitatio%20(online-video-cutter.com).mp4" type="video/mp4" />
             </video>
 
             {!hasStarted && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center z-[120] px-4 bg-[radial-gradient(ellipse_at_center,#24170a_0%,#080502_100%)]">
-                <div
-                  role="group"
-                  aria-label="Language / භාෂාව"
-                  className="absolute top-6 left-1/2 z-10 flex -translate-x-1/2 rounded-full border border-[#d8b45f]/60 bg-[#140c04]/80 p-1"
-                >
-                  {LANGUAGES.map((option) => (
-                    <button
-                      key={option.key}
-                      type="button"
-                      lang={option.key}
-                      aria-pressed={lang === option.key}
-                      onClick={() => setLang(option.key)}
-                      className={`min-h-11 min-w-24 whitespace-nowrap rounded-full px-5 text-base font-bold transition-colors ${lang === option.key
-                        ? "bg-gradient-to-br from-[#c99a3c] to-[#8c6420] text-[#fdf6e3]"
-                        : "text-[#e9d7a6] hover:text-white"
-                        }`}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
+              <div className="absolute inset-0 z-[120] flex flex-col items-center justify-between bg-[linear-gradient(to_bottom,rgba(40,26,12,0.6)_0%,rgba(40,26,12,0.12)_32%,rgba(40,26,12,0.08)_62%,rgba(40,26,12,0.5)_100%)] px-4 pt-[7dvh] pb-[max(1.5rem,4dvh)] text-center">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: -16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1.2, delay: 0.4 }}
-                  className="relative flex flex-col items-center text-center"
+                  transition={{ duration: 1.2, delay: 0.3 }}
+                  className="text-white [text-shadow:0_2px_10px_rgba(40,24,8,0.75)]"
                 >
-                  <div className="relative grid place-items-center w-[min(78vw,24rem)] h-[min(78vw,24rem)]">
-                    <div
-                      className="mandala-bg animate-spin-slow pointer-events-none absolute -inset-[16%] opacity-40"
-                      style={{ animationDuration: "60s" }}
-                      aria-hidden="true"
-                    />
-                    <div
-                      className="absolute inset-0 rounded-full bg-[radial-gradient(circle,#24170a_0%,#140c04_75%)] border-2 border-[#d8b45f]/80 shadow-[0_0_0_6px_rgba(20,12,4,0.85),0_0_0_7px_rgba(216,180,95,0.45),0_25px_60px_-15px_rgba(0,0,0,0.8)]"
-                      aria-hidden="true"
-                    />
-                    <div className="pointer-events-none absolute inset-3 rounded-full border border-[#d8b45f]/30" aria-hidden="true" />
+                  <p className="text-base md:text-xl font-semibold tracking-[0.3em] [margin-right:-0.3em]">
+                    {t.coverTitle}
+                  </p>
+                  <h1 className="mt-2 whitespace-nowrap text-[clamp(2rem,11vw,3.25rem)] md:text-7xl font-semibold leading-tight">
+                    {INVITATION.couple.groom} &amp; {INVITATION.couple.bride}
+                  </h1>
+                </motion.div>
 
-                    <div className="relative flex flex-col items-center px-8">
-                      <span className="label-latin text-[0.6rem] md:text-[0.7rem] uppercase tracking-[0.4em] text-[#d8b45f]">
-                        Wedding Reception
-                      </span>
-
-                      <h2 className="mt-3 text-[1.9rem] md:text-5xl font-bold leading-tight text-[#f6e3a8]">
-                        {t.inviteTitle}
-                      </h2>
-
-                      <div className="mt-3 flex items-center justify-center gap-3" aria-hidden="true">
-                        <div className="h-px w-10 md:w-16 bg-gradient-to-r from-transparent to-[#d8b45f]" />
-                        <div className="w-1.5 h-1.5 rotate-45 bg-[#d8b45f]" />
-                        <div className="h-px w-10 md:w-16 bg-gradient-to-l from-transparent to-[#d8b45f]" />
-                      </div>
-
-                      <p className="mt-3 flex items-center text-[1.75rem] md:text-[2.6rem] font-bold leading-tight text-white">
-                        {INVITATION.couple.groom}
-                        <Heart className="mx-3 h-4 w-4 md:h-6 md:w-6 text-[#d8b45f] fill-[#d8b45f]" aria-label={t.and} />
-                        {INVITATION.couple.bride}
-                      </p>
-
-                      <p className="countdown-number mt-3 text-xs md:text-sm tracking-[0.3em] text-[#e9d7a6]">
-                        {INVITATION.date.displayNumeric}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-[18vw] sm:mt-24">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1.2, delay: 0.6 }}
+                  className="flex w-full flex-col items-center gap-4"
+                >
                   <button
+                    type="button"
                     onClick={() => {
                       setHasStarted(true);
 
@@ -552,26 +506,28 @@ export default function WeddingInvitation() {
                         audioRef.current.play().then(() => setIsPlaying(true)).catch((err) => console.log("Audio play failed:", err));
                       }
                     }}
-                    className="invite-glow group relative overflow-hidden rounded-full p-[1.5px] bg-gradient-to-br from-[#fbecc0] via-[#d8b45f] to-[#8c6420] transition-transform duration-500 hover:scale-105 active:scale-95"
+                    className="min-h-14 w-[76%] max-w-80 rounded-full bg-[#f4b6c6] px-6 py-3 text-lg font-semibold text-[#4a2430] shadow-[0_10px_30px_-8px_rgba(60,20,30,0.6)] transition duration-300 hover:bg-[#f8c6d3] active:scale-95"
                   >
-                    <span className="relative flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-br from-[#c99a3c] to-[#8c6420] px-9 py-4 md:px-12 md:py-5">
-                      <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                      <Sparkles className="relative h-4 w-4 text-[#fdf6e3]" />
-                      <span className="relative font-bold text-[#fdf6e3] text-lg md:text-xl tracking-wide">
-                        {t.open}
-                      </span>
-                    </span>
+                    {t.coverButton}
                   </button>
-                  </div>
 
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.5 }}
-                    className="mt-5 text-base text-[#f3dfa6]"
-                  >
-                    {t.clickToStart}
-                  </motion.div>
+                  <div role="group" aria-label="Language / භාෂාව" className="flex rounded-full bg-black/35 p-1 backdrop-blur-sm">
+                    {LANGUAGES.map((option) => (
+                      <button
+                        key={option.key}
+                        type="button"
+                        lang={option.key}
+                        aria-pressed={lang === option.key}
+                        onClick={() => setLang(option.key)}
+                        className={`min-h-10 min-w-20 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors ${lang === option.key
+                          ? "bg-white/90 text-[#4a2430]"
+                          : "text-white hover:bg-white/15"
+                          }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
                 </motion.div>
               </div>
             )}
