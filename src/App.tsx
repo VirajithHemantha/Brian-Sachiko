@@ -211,7 +211,7 @@ function Timeline({ lang }: { lang: Lang }) {
 
             return (
               <motion.li
-                key={item.icon}
+                key={item.time}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -794,7 +794,14 @@ export default function WeddingInvitation() {
                             icon: Clock,
                             latin: "Time",
                             label: t.time,
-                            value: `${t.reception} ${INVITATION.time.reception}`,
+                            value: (
+                              <>
+                                <span className="block">{t.morning}</span>
+                                <span className="block">{INVITATION.time.morning}</span>
+                                <span className="mt-3 block">{t.reception}</span>
+                                <span className="block">{INVITATION.time.reception}</span>
+                              </>
+                            ),
                           },
                           {
                             icon: MapPin,
